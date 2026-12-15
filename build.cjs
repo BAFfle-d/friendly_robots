@@ -270,6 +270,7 @@ const sitemapLocs = [
   [SITE + 'play', '2026-11-23'],
   [SITE + 'play/rex/', '2026-11-23'],
   [SITE + 'play/holidays/', '2026-11-23'],
+  [SITE + 'play/spudfest/', '2026-12-15'],
   ...books.map(book => [pageUrl(book), BOOK_LASTMOD])
 ];
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
@@ -291,14 +292,14 @@ function robotsBlocks(urlPath) {
   }
   return '';
 }
-for (const page of ['play/index.html', 'play/rex/index.html', 'play/holidays/index.html']) assert(!/noindex/i.test(read(page)), page + ' must not be noindex.');
+for (const page of ['play/index.html', 'play/rex/index.html', 'play/holidays/index.html', 'play/spudfest/index.html']) assert(!/noindex/i.test(read(page)), page + ' must not be noindex.');
 const hub = read('play/index.html');
-assert(hub.includes('href="/play/rex/"') && hub.includes('href="/play/holidays/"'), 'The /play page must link to both games.');
-assert([...hub.matchAll(/<img [^>]*alt="[^"]{20,}"/g)].length === 2, 'Each game card on /play needs a screenshot with alt text.');
+assert(['rex', 'holidays', 'spudfest'].every(game => hub.includes(`href="/play/${game}/"`)), 'The /play page must link to all three games.');
+assert([...hub.matchAll(/<img [^>]*alt="[^"]{20,}"/g)].length === 3, 'Each game card on /play needs a screenshot with alt text.');
 assert(html.includes('class="nav-play" href="/play"'), 'The top Play link must go to the /play page.');
-assert(html.includes('href="/play/rex/"') && html.includes('href="/play/holidays/"'), 'The homepage must link to both games.');
+assert(['rex', 'holidays', 'spudfest'].every(game => html.includes(`href="/play/${game}/"`)), 'The homepage must link to all three games.');
 const locs = [...sitemap.matchAll(/<loc>\s*([^<]+?)\s*<\/loc>/g)].map(match => match[1]);
-assert(JSON.stringify(locs) === JSON.stringify(sitemapLocs.map(([loc]) => loc)), 'Sitemap must list the homepage, /play, both games, and every book page, with no duplicate or asset URLs.');
+assert(JSON.stringify(locs) === JSON.stringify(sitemapLocs.map(([loc]) => loc)), 'Sitemap must list the homepage, /play, all three games, and every book page, with no duplicate or asset URLs.');
 assert((sitemap.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || []).length === locs.length, 'Each sitemap URL needs a lastmod date.');
 assert(app.includes('/books/${esc(book.slug)}/'), 'The book dialog must link to the book page.');
 for (const book of books) {

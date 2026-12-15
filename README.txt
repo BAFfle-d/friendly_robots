@@ -89,3 +89,14 @@ There is no picture for round 5: the Prophet Muhammad is never pictured.
 PRIZE: four coloring packs, play/holidays/prize/feliz-and-festiva-pack-1.pdf to -4.pdf,
 each with a page-1 thumbnail pack-1.png to pack-4.png (PRIZE.packs in data.js).
 Each win on a browser hands out the next pack, 1 to 4, then pack 1 again.
+
+ROBOTATER TOWN ARCADE (/play/spudfest/)
+Ten games with Tot and friends. The source lives in its own repo,
+BAFfle-d/SpudFest250 (a React app). play/spudfest/ is a built copy of it, so
+do not edit the files in play/spudfest/ by hand. To update the game here:
+  1. In SpudFest250, run: npm install --legacy-peer-deps, then npm run build:site
+  2. Delete play/spudfest/ in this repo and copy everything from SpudFest250's
+     dist-site/ folder into play/spudfest/
+  3. Commit. The game's card on /play uses play/img/spudfest-*.
+Saves (pals, tokens, levels, uploaded drawings) stay in the player's own browser
+(localStorage keys that start with robotater_arcade_).
